@@ -1,0 +1,4 @@
+includes/config.php
+dados/
+.DS_Store
+includes/sessoes/

@@ -1,0 +1,71 @@
+# Publica o sistema da seleção por FTP sempre que algo entra na branch main
+# (ou manualmente, em Actions › Publicar › Run workflow).
+# Segredos necessários (Settings › Secrets and variables › Actions):
+#   FTP_SERVIDOR, FTP_USUARIO, FTP_SENHA  e (opcional) FTP_PASTA — sem ela, envia para a pasta onde o login cai (public_html)
+# Banco de dados (opcional): DB_HOST, DB_NOME, DB_USUARIO, DB_SENHA e SEL_CHAVE_INSTALACAO.
+#   Com DB_NOME preenchido, o includes/config.php é montado aqui a partir dos segredos e enviado.
+#   Sem ele, o config.php nunca é enviado (fica o que já estiver no servidor).
+# Nunca apaga nada no servidor.
+name: Publicar
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-selecao-antonio-rodrigues
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir segredos do FTP
+        id: seg
+        env:
+          S: ${{ secrets.FTP_SERVIDOR }}
+          P: ${{ secrets.FTP_PASTA }}
+        run: |
+          if [ -z "$S" ]; then echo "Faltam os segredos do FTP: nada foi publicado."; echo "ok=0" >> $GITHUB_OUTPUT; else echo "ok=1" >> $GITHUB_OUTPUT; fi
+          echo "pasta=${P:-./}" >> $GITHUB_OUTPUT   # o login do FTP já cai dentro de public_html
+      - name: Montar o config.php com os segredos do banco
+        id: cfg
+        env:
+          DB_HOST: ${{ secrets.DB_HOST }}
+          DB_NOME: ${{ secrets.DB_NOME }}
+          DB_USUARIO: ${{ secrets.DB_USUARIO }}
+          DB_SENHA: ${{ secrets.DB_SENHA }}
+          SEL_CHAVE: ${{ secrets.SEL_CHAVE_INSTALACAO }}
+        run: |
+          {
+            echo "lista<<FIM"
+            echo "**/.git*"; echo "**/.git*/**"; echo ".github/**"; echo "LEIA-ME.md"; echo "dados/**"
+            if [ -z "$DB_NOME" ]; then echo "includes/config.php"; fi
+            echo "FIM"
+          } >> $GITHUB_OUTPUT
+          if [ -n "$DB_NOME" ]; then
+            php -r '$v = fn($k, $d = "") => var_export((string) (getenv($k) ?: $d), true);
+              file_put_contents("includes/config.php", "<?php\n/* gerado pelo GitHub (segredos do repositório) a cada publicação */\n"
+              . "define(\"DB_HOST\", " . $v("DB_HOST", "localhost") . ");\n"
+              . "define(\"DB_NAME\", " . $v("DB_NOME") . ");\n"
+              . "define(\"DB_USER\", " . $v("DB_USUARIO") . ");\n"
+              . "define(\"DB_PASS\", " . $v("DB_SENHA") . ");\n"
+              . (getenv("SEL_CHAVE") ? "define(\"SEL_CHAVE_INSTALACAO\", " . $v("SEL_CHAVE") . ");\n" : "")
+              . "define(\"EXIBIR_ERROS\", false);\n");'
+            php -l includes/config.php
+            echo "config.php montado com os segredos do banco."
+          fi
+      - name: Enviar por FTP
+        if: steps.seg.outputs.ok == '1'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_SENHA }}
+          protocol: ftp
+          port: 21
+          server-dir: ${{ steps.seg.outputs.pasta }}
+          dangerous-clean-slate: false
+          exclude: ${{ steps.cfg.outputs.lista }}

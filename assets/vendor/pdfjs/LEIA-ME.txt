@@ -1,0 +1,2 @@
+O pdf.js não é mais usado (a leitura de documentos saiu do sistema). A pasta continua no repositório
+só porque a publicação por FTP falha ao tentar apagar esta pasta do servidor.
