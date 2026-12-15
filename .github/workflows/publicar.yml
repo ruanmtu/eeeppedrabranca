@@ -5,7 +5,7 @@
 # Banco de dados (opcional): DB_HOST, DB_NOME, DB_USUARIO, DB_SENHA e SEL_CHAVE_INSTALACAO.
 #   Com DB_NOME preenchido, o includes/config.php é montado aqui a partir dos segredos e enviado.
 #   Sem ele, o config.php nunca é enviado (fica o que já estiver no servidor).
-# Nunca apaga nada no servidor.
+# Envio com lftp (reconecta sozinho se a Hostinger derrubar a conexão); só sobe o que mudou. Nunca apaga nada no servidor.
 name: Publicar
 
 on:
@@ -22,6 +22,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # histórico completo: cada arquivo recebe a data do último commit que o mudou
       - name: Conferir segredos do FTP
         id: seg
         env:
@@ -39,12 +41,6 @@ jobs:
           DB_SENHA: ${{ secrets.DB_SENHA }}
           SEL_CHAVE: ${{ secrets.SEL_CHAVE_INSTALACAO }}
         run: |
-          {
-            echo "lista<<FIM"
-            echo "**/.git*"; echo "**/.git*/**"; echo ".github/**"; echo "LEIA-ME.md"; echo "dados/**"
-            if [ -z "$DB_NOME" ]; then echo "includes/config.php"; fi
-            echo "FIM"
-          } >> $GITHUB_OUTPUT
           if [ -n "$DB_NOME" ]; then
             php -r '$v = fn($k, $d = "") => var_export((string) (getenv($k) ?: $d), true);
               file_put_contents("includes/config.php", "<?php\n/* gerado pelo GitHub (segredos do repositório) a cada publicação */\n"
@@ -55,31 +51,23 @@ jobs:
               . (getenv("SEL_CHAVE") ? "define(\"SEL_CHAVE_INSTALACAO\", " . $v("SEL_CHAVE") . ");\n" : "")
               . "define(\"EXIBIR_ERROS\", false);\n");'
             php -l includes/config.php
+            echo "com_config=1" >> $GITHUB_OUTPUT
             echo "config.php montado com os segredos do banco."
           fi
-      - name: Enviar por FTP
-        id: ftp1
+      - name: Enviar por FTP (lftp)
         if: steps.seg.outputs.ok == '1'
-        continue-on-error: true   # a Hostinger às vezes derruba a conexão no meio: tenta de novo abaixo
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVIDOR }}
-          username: ${{ secrets.FTP_USUARIO }}
-          password: ${{ secrets.FTP_SENHA }}
-          protocol: ftp
-          port: 21
-          server-dir: ${{ steps.seg.outputs.pasta }}
-          dangerous-clean-slate: false
-          exclude: ${{ steps.cfg.outputs.lista }}
-      - name: Enviar por FTP (2ª tentativa, se a conexão caiu)
-        if: steps.seg.outputs.ok == '1' && steps.ftp1.outcome == 'failure'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVIDOR }}
-          username: ${{ secrets.FTP_USUARIO }}
-          password: ${{ secrets.FTP_SENHA }}
-          protocol: ftp
-          port: 21
-          server-dir: ${{ steps.seg.outputs.pasta }}
-          dangerous-clean-slate: false
-          exclude: ${{ steps.cfg.outputs.lista }}
+        env:
+          S: ${{ secrets.FTP_SERVIDOR }}
+          U: ${{ secrets.FTP_USUARIO }}
+          P: ${{ secrets.FTP_SENHA }}
+          PASTA: ${{ steps.seg.outputs.pasta }}
+          COM_CONFIG: ${{ steps.cfg.outputs.com_config }}
+        run: |
+          sudo apt-get -qq install -y lftp > /dev/null
+          # data de cada arquivo = data do último commit que o alterou; assim só sobe o que mudou
+          git ls-files -z | while IFS= read -r -d '' f; do touch -d "@$(git log -1 --format=%ct -- "$f")" "$f"; done
+          if [ -f includes/config.php ]; then touch includes/config.php; fi
+          X="-x '^\.git' -x '^LEIA-ME\.md\$' -x '^dados/'"
+          if [ "$COM_CONFIG" != "1" ]; then X="$X -x '^includes/config\.php\$'"; fi
+          lftp -u "$U","$P" -e "set ftp:ssl-allow no; set net:max-retries 8; set net:reconnect-interval-base 5; set net:timeout 30; set mirror:set-permissions no; mirror -R --only-newer --no-perms --parallel=2 --verbose=1 $X ./ $PASTA; bye" "$S"
+          echo "Publicação concluída."
