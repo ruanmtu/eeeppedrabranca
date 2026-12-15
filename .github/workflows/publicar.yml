@@ -1,7 +1,7 @@
 # Publica o sistema da seleção por FTP sempre que algo entra na branch main
 # (ou manualmente, em Actions › Publicar › Run workflow).
 # Segredos necessários (Settings › Secrets and variables › Actions):
-#   FTP_SERVIDOR, FTP_USUARIO, FTP_SENHA  e (opcional) FTP_PASTA — sem ela, envia para a pasta onde o login cai (public_html)
+#   FTP_SERVIDOR, FTP_USUARIO, FTP_SENHA  e (opcional) FTP_PASTA — sem ela, envia para public_html/ na raiz do FTP
 # Banco de dados (opcional): DB_HOST, DB_NOME, DB_USUARIO, DB_SENHA e SEL_CHAVE_INSTALACAO.
 #   Com DB_NOME preenchido, o includes/config.php é montado aqui a partir dos segredos e enviado.
 #   Sem ele, o config.php nunca é enviado (fica o que já estiver no servidor).
@@ -29,7 +29,7 @@ jobs:
           P: ${{ secrets.FTP_PASTA }}
         run: |
           if [ -z "$S" ]; then echo "Faltam os segredos do FTP: nada foi publicado."; echo "ok=0" >> $GITHUB_OUTPUT; else echo "ok=1" >> $GITHUB_OUTPUT; fi
-          echo "pasta=${P:-./}" >> $GITHUB_OUTPUT   # o login do FTP já cai dentro de public_html
+          echo "pasta=${P:-public_html/}" >> $GITHUB_OUTPUT   # envia para a pasta public_html na raiz do FTP
       - name: Montar o config.php com os segredos do banco
         id: cfg
         env:
