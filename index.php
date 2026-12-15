@@ -2,7 +2,6 @@
 /* Entrada: só login. Quem já entrou vai direto para o painel. */
 require __DIR__ . '/includes/base.php';
 if (usuario()) redirecionar('inicio.php');
-if (!q_valor('SELECT COUNT(*) FROM sel_usuarios')) redirecionar('instalar.php');
 
 $erro = '';
 $_SESSION['sel_tent'] = array_values(array_filter($_SESSION['sel_tent'] ?? [], fn($t) => $t > time() - 900));

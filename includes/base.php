@@ -332,7 +332,6 @@ function exigir_login(): array
     $u = usuario();
     $expirou = $u && time() - ($_SESSION['sel_visto'] ?? time()) > 8 * 3600;   // 8 h sem uso
     if (!$u || $expirou) {
-        if (!$u && !q_valor('SELECT COUNT(*) FROM sel_usuarios')) redirecionar('instalar.php');
         unset($_SESSION['sel_uid'], $_SESSION['sel_visto']);
         /* a sessão caiu no meio de um cadastro: guarda o que foi preenchido e volta para a mesma tela depois do login */
         $tela = basename($_SERVER['SCRIPT_NAME'] ?? '');
