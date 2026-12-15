@@ -45,7 +45,7 @@ function doc_cor_curso(string $curso): string
 function doc_inicio(string $titulo): void
 { ?><!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($titulo) ?></title><link rel="icon" href="assets/img/favicon.png">
+<title><?= e($titulo) ?></title><link rel="icon" href="assets/img/favicon.png?v=2">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-sans@5.0.18/400.css">
 <style>
 @page { size: A4; margin: 7mm 11.7mm 12mm 14.7mm; }
@@ -116,7 +116,7 @@ table.lista thead { display: table-header-group; }
 
 function doc_cabecalho(array $D): void
 { ?>
-<header class="cab timbre"><img class="cab-esq" src="assets/img/logo-escola.png" alt="<?= e(ESCOLA['nome']) ?>">
+<header class="cab timbre"><img class="cab-esq" src="assets/img/logo-escola.png?v=2" alt="<?= e(ESCOLA['nome']) ?>">
     <div class="cab-txt"><p class="cab-nome"><?= e($D['escola']) ?></p><p><?= e($D['crede']) ?></p><p><i><?= e($D['secretaria']) ?></i></p><?php if (($D['inep'] ?? '') !== ''): ?><p>INEP/MEC: <?= e($D['inep']) ?></p><?php endif; ?></div>
     <img class="cab-dir" src="assets/img/logo-ceara.png" alt="Governo do Estado do Ceará"></header>
 <?php }

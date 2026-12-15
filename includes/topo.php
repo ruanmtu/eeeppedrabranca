@@ -44,14 +44,14 @@ $_av = fn(string $cl) => !empty($u['foto_em'])
 <link href="assets/vendor/icons/bootstrap-icons.min.css" rel="stylesheet">
 <link href="assets/css/escola.css?v=<?= SEL_VERSAO ?>" rel="stylesheet">
 <link href="assets/css/selecao.css?v=<?= SEL_VERSAO ?>" rel="stylesheet">
-<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="icon" href="assets/img/favicon.png?v=2" type="image/png">
 </head>
 <body class="painel com-trilho">
 
 <!-- Menu da seleção: trilho de ícones no computador, gaveta pelo botão "Menu" no celular -->
 <aside class="offcanvas-lg offcanvas-start menu-gestao" tabindex="-1" id="menuLateral" aria-labelledby="menuTitulo">
     <div class="mg-topo">
-        <img src="assets/img/logo-branca.png" alt="<?= e(ESCOLA['nome']) ?>" width="1400" height="451">
+        <img src="assets/img/logo-branca.png?v=2" alt="<?= e(ESCOLA['nome']) ?>" width="1757" height="372">
         <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" data-bs-target="#menuLateral" aria-label="Fechar menu"></button>
     </div>
     <div class="mg-usuario">
@@ -81,7 +81,7 @@ $_av = fn(string $cl) => !empty($u['foto_em'])
 <header class="pn-cab">
     <div class="pn-barra">
         <div class="pn-largura pn-barra-linha">
-            <a class="pn-logo sl-cabmarca" href="inicio.php" aria-label="Seleção <?= sel_ano() ?> · página inicial"><img src="assets/img/logo-branca.png" alt="<?= e(ESCOLA['nome']) ?>" width="1400" height="451"><span class="sl-marca-sel">Seleção <b><?= sel_ano() ?></b></span></a>
+            <a class="pn-logo sl-cabmarca" href="inicio.php" aria-label="Seleção <?= sel_ano() ?> · página inicial"><img src="assets/img/logo-branca.png?v=2" alt="<?= e(ESCOLA['nome']) ?>" width="1757" height="372"><span class="sl-marca-sel">Seleção <b><?= sel_ano() ?></b></span></a>
             <nav class="pn-atalhos" aria-label="Atalhos">
                 <?php foreach ([['inicio.php', 'house-door', 'Início'], ['candidatos.php', 'people', 'Candidatos'], ['candidato.php', 'person-plus', 'Novo'], ['classificacao.php', 'trophy', 'Classificação']] as [$_h, $_i, $_r]): ?>
                     <a href="<?= $_h ?>" class="<?= $_aqui === $_h ? 'ativo' : '' ?>"><i class="bi bi-<?= $_i ?>"></i><span><?= $_r ?></span></a>

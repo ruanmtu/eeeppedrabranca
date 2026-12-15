@@ -3,7 +3,7 @@
         <div class="rodape-onda" aria-hidden="true"></div>
         <div class="largura rodape-grade">
             <div class="rodape-marca">
-                <img src="assets/img/logo-branca.png" alt="<?= e(ESCOLA['nome']) ?>" width="1400" height="451" loading="lazy">
+                <img src="assets/img/logo-branca.png?v=2" alt="<?= e(ESCOLA['nome']) ?>" width="1757" height="372" loading="lazy">
                 <p>Ensino médio integrado à educação profissional. Rede estadual de Escolas de Educação Profissional do Ceará.</p>
             </div>
             <nav class="rodape-col" aria-label="Seleção">

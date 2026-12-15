@@ -32,14 +32,14 @@ if (eh_post()) {
 <link href="assets/css/escola.css?v=<?= SEL_VERSAO ?>" rel="stylesheet">
 <link href="assets/vendor/icons/bootstrap-icons.min.css" rel="stylesheet">
 <link href="assets/css/login.css?v=<?= SEL_VERSAO ?>" rel="stylesheet">
-<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="icon" href="assets/img/favicon.png?v=2" type="image/png">
 </head>
 <body>
 <!-- mesma tela de entrada do sistema da escola -->
 <main class="lx">
     <section class="lx-lado">
         <span class="lx-canto c1"></span><span class="lx-canto c2"></span><span class="lx-canto c3"></span><span class="lx-canto c4"></span>
-        <a class="lx-marca" href="<?= e(ESCOLA['site'] ?: 'index.php') ?>"><img src="assets/img/logo-branca.png" alt="<?= e(ESCOLA['nome']) ?>" width="1400" height="451"></a>
+        <a class="lx-marca" href="<?= e(ESCOLA['site'] ?: 'index.php') ?>"><img src="assets/img/logo-branca.png?v=2" alt="<?= e(ESCOLA['nome']) ?>" width="1757" height="372"></a>
         <div class="lx-texto">
             <h1>Toda a seleção num só lugar</h1>
             <p>Entre na sua conta para cadastrar os candidatos, conferir as notas e acompanhar a classificação de cada curso.</p>
@@ -51,16 +51,16 @@ if (eh_post()) {
         </div>
     </section>
     <section class="lx-form">
-        <a class="lx-marca-cel" href="<?= e(ESCOLA['site'] ?: 'index.php') ?>"><img src="assets/img/logo-branca.png" alt="<?= e(ESCOLA['nome']) ?>" width="1400" height="451"></a>
+        <a class="lx-marca-cel" href="<?= e(ESCOLA['site'] ?: 'index.php') ?>"><img src="assets/img/logo-branca.png?v=2" alt="<?= e(ESCOLA['nome']) ?>" width="1757" height="372"></a>
         <div class="lx-topo-cel" aria-hidden="true">
             <span class="lx-tc-c c1"></span><span class="lx-tc-c c2"></span><span class="lx-tc-c c3"></span><span class="lx-tc-c c4"></span>
-            <span class="lx-tc-marca"><img src="assets/img/logo-branca.png" alt="" width="1400" height="451"></span>
+            <span class="lx-tc-marca"><img src="assets/img/logo-branca.png?v=2" alt="" width="1757" height="372"></span>
             <span class="lx-tc-selo"><i class="bi bi-shield-lock-fill"></i>Área da equipe da seleção</span>
             <p class="lx-tc-tit">Seleção <?= sel_ano() ?><br>num só lugar</p>
             <div class="lx-tc-ics"><span><i class="bi bi-stars"></i>IA</span><span><i class="bi bi-trophy"></i>Classificação</span><span><i class="bi bi-file-earmark-text"></i>Resultados</span></div>
         </div>
         <div class="lx-caixa" id="telaEntrar">
-            <img class="lx-logo" src="assets/img/logo-escola-2026.png" alt="<?= e(ESCOLA['nome']) ?>" width="1367" height="438">
+            <img class="lx-logo" src="assets/img/logo-escola-2026.png?v=2" alt="<?= e(ESCOLA['nome']) ?>" width="1757" height="372">
             <h2>Entrar na conta</h2>
             <p class="lx-sub">Seleção de Estudantes <?= sel_ano() ?>: use o e-mail e a senha cadastrados pela coordenação.</p>
             <?php if (isset($_GET['expirou'])): ?><div class="lx-aviso atencao" role="status"><i class="bi bi-info-circle-fill"></i><span><?= isset($_GET['guardou']) ? 'Sua sessão expirou antes de salvar. Entre de novo: o que você preencheu foi guardado e o cadastro volta aberto para salvar.' : 'Sua sessão expirou. Entre de novo.' ?></span></div><?php endif; ?>

@@ -16,7 +16,7 @@ a { color: var(--ve); }
 .lx-lado { position: relative; overflow: hidden; color: #fff; padding: 56px 64px; display: flex; flex-direction: column; isolation: isolate;
            background: radial-gradient(900px 600px at 30% 20%, rgba(31,154,58,.35), transparent 65%), linear-gradient(170deg, #0b4a20 0%, #072f16 55%, #041d0d 100%); }
 .lx-lado::after { content: ""; position: absolute; right: -120px; bottom: -140px; width: 520px; height: 520px; z-index: -1; border-radius: 50%;
-                  background: url("../img/logo-escola.png") center / 70% no-repeat; opacity: .07; }
+                  background: url("../img/logo-escola.png?v=2") center / 70% no-repeat; opacity: .07; }
 .lx-canto { position: absolute; width: 44px; height: 44px; border: 2px solid rgba(255,255,255,.45); }
 .lx-canto.c1 { left: 30px; top: 30px; border-right: 0; border-bottom: 0; }
 .lx-canto.c2 { right: 30px; top: 30px; border-left: 0; border-bottom: 0; }
@@ -112,7 +112,7 @@ a { color: var(--ve); }
     .lx-form { min-height: 100dvh; padding: 0 !important; border: 0 !important; display: flex; flex-direction: column; position: relative; isolation: isolate;
                background: radial-gradient(420px 260px at 100% 0, rgba(240,124,18,.32), transparent 70%), radial-gradient(500px 300px at 0 10%, rgba(31,154,58,.35), transparent 65%), linear-gradient(170deg, #0b4a20 0%, #062a14 60%); }
     .lx-form { overflow: hidden; }
-    .lx-form::before { content: ""; position: absolute; right: -70px; top: -50px; width: 260px; height: 260px; z-index: -1; background: url("../img/logo-escola.png") center / contain no-repeat; opacity: .08; }
+    .lx-form::before { content: ""; position: absolute; right: -70px; top: -50px; width: 260px; height: 260px; z-index: -1; background: url("../img/logo-escola.png?v=2") center / contain no-repeat; opacity: .08; }
     .lx-form::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #1f9a3a, #5cbf3f 30%, #f3b22c 55%, #f07c12 78%, #e8650c); }
     .lx-topo-cel { display: block; color: #fff; padding: calc(30px + env(safe-area-inset-top)) 24px 30px; }
     .lx-tc-selo { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); font-size: .76rem; font-weight: 700; color: #e4f1e7; }
