@@ -11,7 +11,7 @@ Logos em `assets/img/`: `logo-escola.png` (brasão), `logo-ceara.png` (Governo d
 ## Colocar no ar
 1. Crie um banco MySQL na hospedagem do site da seleção.
 2. No GitHub (Settings › Secrets and variables › Actions) cadastre `FTP_SERVIDOR`, `FTP_USUARIO`, `FTP_SENHA`
-   (`FTP_PASTA` é opcional: sem ela, envia para `public_html/` na raiz do FTP) e os do banco: `DB_HOST`, `DB_NOME`,
+   (`FTP_PASTA` é opcional: o login do FTP já cai dentro de public_html) e os do banco: `DB_HOST`, `DB_NOME`,
    `DB_USUARIO`, `DB_SENHA` e `SEL_CHAVE_INSTALACAO` (frase longa). A publicação monta o `includes/config.php`
    com eles; as tabelas são criadas sozinhas no primeiro acesso. Cada envio para a branch `main` publica sozinho.
 3. Abra o site: ele pede a chave de instalação e cria o administrador. Depois cadastre a equipe em **Usuários**
